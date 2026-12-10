@@ -24,4 +24,5 @@ jobs:
         with:
           context: .
           push: true
-          tags: ghcr.io/${{ github.repository }}:latest
+          # نام ایمیج را با حروف کوچک دستی وارد کردیم:
+          tags: ghcr.io/nqserver/ts:latest
