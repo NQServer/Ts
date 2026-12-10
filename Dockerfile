@@ -2,7 +2,6 @@ FROM node:20-bookworm-slim
 
 ENV DEBIAN_FRONTEND=noninteractive
 
-# نصب پیش‌نیازها
 RUN apt-get update && apt-get install -y \
     ffmpeg \
     python3 \
@@ -21,10 +20,10 @@ WORKDIR /app
 
 COPY package*.json ./
 
-# 🔥 این خط جادویی است: فایل قفل ویندوزی را پاک می‌کند تا npm از صفر نصب کند
-RUN rm -f package-lock.json
+# 🔥 این خط جادویی است: کپی کردن پوشه vendor قبل از نصب پکیج‌ها
+COPY vendor ./vendor
 
-# نصب پکیج‌ها (حالا بدون تداخل)
+RUN rm -f package-lock.json
 RUN npm install --legacy-peer-deps --no-audit --no-fund
 
 COPY . .
