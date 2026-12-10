@@ -1,9 +1,8 @@
-FROM node:20-bullseye
+FROM node:20-bookworm-slim
 
-# جلوگیری از پرامپت‌ها
 ENV DEBIAN_FRONTEND=noninteractive
 
-# نصب تمام ابزارها، درایورهای صوتی، و مهم‌تر از همه python-is-python3
+# نصب ابزارهای کامپایل و کتابخانه‌های صوتی روی دبیان ۱۲
 RUN apt-get update && apt-get install -y \
     ffmpeg \
     python3 \
@@ -12,25 +11,19 @@ RUN apt-get update && apt-get install -y \
     build-essential \
     git \
     curl \
-    libtool \
-    autoconf \
-    automake \
-    pkg-config \
     libsodium-dev \
     libopus-dev \
-    libasound2-dev \
     && rm -rf /var/lib/apt/lists/*
 
-# آپدیت پکیج منیجر و نصب yt-dlp
-RUN npm install -g npm@latest node-gyp
+# نصب yt-dlp (در دبیان ۱۲ نیاز به فلگ break-system-packages دارد)
 RUN pip3 install --break-system-packages -U yt-dlp
 
 WORKDIR /app
 
 COPY package*.json ./
 
-# نصب وابستگی‌ها با دسترسی روت
-RUN npm install --unsafe-perm --legacy-peer-deps --no-audit --no-fund
+# نصب پکیج‌های نود جی اس
+RUN npm install --legacy-peer-deps --no-audit --no-fund
 
 COPY . .
 RUN npm run build
