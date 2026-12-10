@@ -2,7 +2,7 @@ FROM node:20-bookworm-slim
 
 ENV DEBIAN_FRONTEND=noninteractive
 
-# نصب ابزارهای کامپایل و کتابخانه‌های صوتی روی دبیان ۱۲
+# نصب پیش‌نیازها
 RUN apt-get update && apt-get install -y \
     ffmpeg \
     python3 \
@@ -15,14 +15,16 @@ RUN apt-get update && apt-get install -y \
     libopus-dev \
     && rm -rf /var/lib/apt/lists/*
 
-# نصب yt-dlp (در دبیان ۱۲ نیاز به فلگ break-system-packages دارد)
 RUN pip3 install --break-system-packages -U yt-dlp
 
 WORKDIR /app
 
 COPY package*.json ./
 
-# نصب پکیج‌های نود جی اس
+# 🔥 این خط جادویی است: فایل قفل ویندوزی را پاک می‌کند تا npm از صفر نصب کند
+RUN rm -f package-lock.json
+
+# نصب پکیج‌ها (حالا بدون تداخل)
 RUN npm install --legacy-peer-deps --no-audit --no-fund
 
 COPY . .
