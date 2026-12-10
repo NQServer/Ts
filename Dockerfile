@@ -1,15 +1,14 @@
-FROM node:20-slim
+FROM node:20-bullseye
 
-# جلوگیری از پرامپت‌های تعاملی
+# جلوگیری از پرامپت‌ها
 ENV DEBIAN_FRONTEND=noninteractive
 
-# نصب تمام ابزارهای کامپایل و کتابخانه‌های صوتی/شبکه‌ای
+# نصب تمام ابزارها، درایورهای صوتی، و مهم‌تر از همه python-is-python3
 RUN apt-get update && apt-get install -y \
     ffmpeg \
     python3 \
     python3-pip \
-    python3-dev \
-    python3-venv \
+    python-is-python3 \
     build-essential \
     git \
     curl \
@@ -20,22 +19,19 @@ RUN apt-get update && apt-get install -y \
     libsodium-dev \
     libopus-dev \
     libasound2-dev \
-    libpulse-dev \
-    libavahi-compat-libdnssd-dev \
     && rm -rf /var/lib/apt/lists/*
 
-# نصب yt-dlp
+# آپدیت پکیج منیجر و نصب yt-dlp
+RUN npm install -g npm@latest node-gyp
 RUN pip3 install --break-system-packages -U yt-dlp
 
 WORKDIR /app
 
-# کپی فایل‌های پکیج
 COPY package*.json ./
 
-# نصب وابستگی‌ها (با فلگ foreground-scripts برای دیدن خطای دقیق در صورت وجود)
-RUN npm install --legacy-peer-deps --no-audit --no-fund --foreground-scripts
+# نصب وابستگی‌ها با دسترسی روت
+RUN npm install --unsafe-perm --legacy-peer-deps --no-audit --no-fund
 
-# کپی بقیه فایل‌ها و بیلد
 COPY . .
 RUN npm run build
 
