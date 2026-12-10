@@ -1,0 +1,18 @@
+{
+  "server": {
+    "address": "92.114.50.45:9988",
+    "password": "",
+    "homeChannel": "نام-کانال-شما"
+  },
+  "web": {
+    "enabled": true,
+    "host": "0.0.0.0",
+    "port": 8787,
+    "codeMinutes": 5,
+    "sessionHours": 12,
+    "publicUrl": "",
+    "widget": { "enabled": false, "showNames": true, "origins": [] }
+  },
+  "admins": ["xZsIBngDpnuIZjueemWI30sofpI="],
+  "prefix": "!"
+}
